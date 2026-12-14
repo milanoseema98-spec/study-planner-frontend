@@ -1,0 +1,35 @@
+
+.ex-hero { background: linear-gradient(135deg, #1e3a8a, #6d28d9); color: #fff;
+  border-radius: 16px; padding: 18px; text-align: center; margin-bottom: 14px; }
+.ex-clock, .ex-stats { display: grid; gap: 10px; }
+.ex-clock { grid-template-columns: repeat(4, 1fr); }
+.ex-clock div { background: rgba(255,255,255,.15); border-radius: 10px; padding: 10px 0; }
+.ex-clock b { display: block; font-size: 30px; }
+.ex-stats { grid-template-columns: repeat(3, 1fr); text-align: center; margin-bottom: 16px; }
+.ex-stats div, .ex-card { border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; }
+.ex-stats b { display: block; font-size: 24px; }
+.ex-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.ex-form input:first-child { flex: 1; min-width: 180px; }
+.ex-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+.ex-tabs button { opacity: .5; }
+.ex-tabs button.on { opacity: 1; }
+.ex-card { border-left-width: 6px; margin-bottom: 10px; }
+.ex-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ex-row small { display: block; opacity: .7; }
+.ex-card input[type='range'] { width: 100%; }
+.ex-red { border-left-color: #ef4444; }
+.ex-orange { border-left-color: #f59e0b; }
+.ex-green { border-left-color: #22c55e; }
+.ex-past { border-left-color: #94a3b8; opacity: .75; }
+.ex-graph { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin-bottom: 18px; }
+.ex-ring { width: 140px; height: 140px; border-radius: 50%; position: relative;
+  display: grid; place-items: center; }
+.ex-ring::before { content: ''; position: absolute; inset: 16px; border-radius: 50%; background: #fff; }
+[data-theme='dark'] .ex-ring::before { background: #1e293b; }
+.ex-ring span { position: relative; font-size: 26px; font-weight: 700; }
+.ex-bars { flex: 1; min-width: 220px; display: grid; gap: 10px; }
+.ex-track { height: 14px; background: #cbd5e1; border-radius: 8px; overflow: hidden; }
+.ex-fill { height: 100%; transition: width .4s; }
+.fill-red { background: #ef4444; }
+.fill-orange { background: #f59e0b; }
+.fill-green { background: #22c55e; }

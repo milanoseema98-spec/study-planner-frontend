@@ -1,0 +1,258 @@
+/* =========================================================
+   theme.css : Dark mode + mobile view + page animation
+   App.tsx-la "import './theme.css';" nu add pannanum
+   ========================================================= */
+
+/* ---------- Theme toggle button ---------- */
+.theme-toggle {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 16px;
+  margin-top: 0;
+  line-height: 1;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Page animation (one subtle moment) ---------- */
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page {
+  animation: pageIn 0.35s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    animation: none;
+  }
+}
+
+/* ---------- Dark mode ---------- */
+[data-theme='dark'] body {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+[data-theme='dark'] .page {
+  background: #1e293b;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='dark'] .page h2 {
+  color: #93c5fd;
+  border-bottom-color: #334155;
+}
+
+[data-theme='dark'] .page h3 {
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .chart-card,
+[data-theme='dark'] .task-form,
+[data-theme='dark'] .progress-box {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+[data-theme='dark'] .page ul li {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+[data-theme='dark'] .overdue-item {
+  background: #450a0a !important;
+  border-color: #7f1d1d !important;
+}
+
+[data-theme='dark'] input,
+[data-theme='dark'] select {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+[data-theme='dark'] input::placeholder {
+  color: #64748b;
+}
+
+[data-theme='dark'] .login-box {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+
+[data-theme='dark'] .login-box h1 {
+  color: #93c5fd;
+}
+
+[data-theme='dark'] .login-box .register {
+  color: #60a5fa;
+}
+
+/* Progress tracks */
+[data-theme='dark'] .bar-track,
+[data-theme='dark'] .week-track,
+[data-theme='dark'] .subject-progress {
+  background: #334155;
+}
+
+/* Rings (SVG) */
+[data-theme='dark'] svg circle[stroke='#e2e8f0'] {
+  stroke: #334155;
+}
+
+[data-theme='dark'] .ring-text {
+  color: #4ade80;
+}
+
+[data-theme='dark'] .ring-caption,
+[data-theme='dark'] .week-value,
+[data-theme='dark'] .week-label,
+[data-theme='dark'] .due,
+[data-theme='dark'] .subject-desc,
+[data-theme='dark'] .subject-stats span,
+[data-theme='dark'] .subject-percent {
+  color: #94a3b8;
+}
+
+[data-theme='dark'] .overdue {
+  color: #f87171;
+}
+
+/* Subject cards */
+[data-theme='dark'] .subject-card {
+  background: #0f172a;
+  border-color: #334155;
+  border-top-color: var(--c1);
+}
+
+[data-theme='dark'] .subject-name,
+[data-theme='dark'] .subject-stats strong {
+  color: #f1f5f9;
+}
+
+[data-theme='dark'] .subject-chip {
+  background: #1e3a8a;
+  color: #bfdbfe;
+}
+
+/* Badges */
+[data-theme='dark'] .badge-high {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+
+[data-theme='dark'] .badge-medium {
+  background: #78350f;
+  color: #fde68a;
+}
+
+[data-theme='dark'] .badge-low {
+  background: #14532d;
+  color: #bbf7d0;
+}
+
+/* Study timer */
+[data-theme='dark'] .timer-card {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  border-color: #334155;
+}
+
+[data-theme='dark'] .timer-card.timer-break {
+  background: linear-gradient(135deg, #052e16, #0f172a);
+  border-color: #166534;
+}
+
+[data-theme='dark'] .timer-mode {
+  color: #93c5fd;
+}
+
+[data-theme='dark'] .timer-break .timer-mode {
+  color: #86efac;
+}
+
+[data-theme='dark'] .timer-clock {
+  color: #f1f5f9;
+}
+
+/* ---------- Mobile view ---------- */
+@media (max-width: 700px) {
+  .navbar {
+    justify-content: center;
+    padding: 10px 14px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .page {
+    margin: 12px 8px;
+    padding: 14px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bar-head,
+  .mini-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .timer-clock {
+    font-size: 38px;
+  }
+
+  .login-box {
+    padding: 22px;
+  }
+}
+.page > * {
+  animation: pageIn 0.35s ease-out;
+}/* ---------- Tasks page ---------- */
+.progress-box,
+.task-form {
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(30, 58, 138, 0.1);
+}
+
+.progress-box { border-top: 5px solid #6d28d9; }
+.task-form { border-top: 5px solid #2563eb; }
+
+.task-item {
+  border-radius: 14px;
+  border-left: 6px solid #94a3b8 !important;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.task-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(30, 58, 138, 0.18);
+}
+
+/* Priority colour */
+.task-item:has(.badge-high) { border-left-color: #ef4444 !important; }
+.task-item:has(.badge-medium) { border-left-color: #f59e0b !important; }
+.task-item:has(.badge-low) { border-left-color: #22c55e !important; }
